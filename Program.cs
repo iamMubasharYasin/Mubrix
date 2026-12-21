@@ -15,13 +15,13 @@ builder.Services
         );
     });
 
-// Register compiler service
+// Dependency injection
 
 builder.Services.AddScoped<CompilerService>();
 
 var app = builder.Build();
 
-// Configure HTTP request pipeline
+// HTTP request pipeline
 
 if (!app.Environment.IsDevelopment())
 {
@@ -36,6 +36,12 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
+
+// API routing
+
+app.MapControllers();
+
+// MVC routing
 
 app.MapControllerRoute(
     name: "default",
